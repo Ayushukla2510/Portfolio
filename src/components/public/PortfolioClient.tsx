@@ -85,10 +85,10 @@ function Counter({ value, suffix = "", duration = 1.5 }: { value: number; suffix
     const step = (timestamp: number) => {
       if (!startTimestamp) startTimestamp = timestamp;
       const progress = Math.min((timestamp - startTimestamp) / (duration * 1000), 1);
-      
+
       // Easing function: easeOutExpo
       const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-      
+
       setCount(Math.floor(easeProgress * value));
 
       if (progress < 1) {
@@ -206,11 +206,10 @@ export default function PortfolioClient({ data }: PortfolioProps) {
           <button
             key={item.id}
             onClick={() => scrollTo(item.id)}
-            className={`relative p-3 rounded-2xl transition-all duration-300 flex items-center justify-center shrink-0 ${
-              activeSection === item.id
-                ? "bg-accent text-white scale-110 shadow-md shadow-accent/20"
-                : "text-gray-400 hover:text-accent hover:bg-gray-100/50 hover:scale-105"
-            }`}
+            className={`relative p-3 rounded-2xl transition-all duration-300 flex items-center justify-center shrink-0 ${activeSection === item.id
+              ? "bg-accent text-white scale-110 shadow-md shadow-accent/20"
+              : "text-gray-400 hover:text-accent hover:bg-gray-100/50 hover:scale-105"
+              }`}
             title={item.label}
           >
             {item.icon}
@@ -269,11 +268,11 @@ export default function PortfolioClient({ data }: PortfolioProps) {
       >
         {/* Decorative mesh blob animations */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-          <div 
+          <div
             className="absolute top-[20%] left-[10%] w-96 h-96 rounded-full filter blur-[110px] opacity-[0.09] animate-blob-1"
             style={{ backgroundColor: "var(--accent-primary)" }}
           />
-          <div 
+          <div
             className="absolute bottom-[20%] right-[10%] w-[450px] h-[450px] rounded-full filter blur-[130px] opacity-[0.08] animate-blob-2"
             style={{ backgroundColor: "var(--accent-secondary)" }}
           />
@@ -329,16 +328,17 @@ export default function PortfolioClient({ data }: PortfolioProps) {
             <span>React</span>
             <span className="text-accent-secondary">•</span>
             <span>System Design</span>
+            <span className="text-accent">•</span>
           </span>
           <span className="flex items-center gap-12" aria-hidden="true">
             <span>Java</span>
-            <span className="text-accent">•</span>
+            <span className="text-accent-secondary">•</span>
             <span>Spring Boot</span>
-            <span className="text-accent-secondary">•</span>
-            <span>Microservices</span>
             <span className="text-accent">•</span>
-            <span>React</span>
+            <span>Microservices</span>
             <span className="text-accent-secondary">•</span>
+            <span>React</span>
+            <span className="text-accent">•</span>
             <span>System Design</span>
           </span>
         </div>
@@ -348,7 +348,7 @@ export default function PortfolioClient({ data }: PortfolioProps) {
       <section id="about" className="py-32 border-t border-[#F0F0EE] bg-[#FDFDFB] relative overflow-hidden">
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
+
             {/* Left side text column */}
             <motion.div {...fadeInUp} className="lg:col-span-7 space-y-6">
               <h2 className="text-xs font-bold tracking-widest text-accent uppercase flex items-center gap-2">
@@ -384,7 +384,7 @@ export default function PortfolioClient({ data }: PortfolioProps) {
             <motion.div {...fadeInUp} className="lg:col-span-5 space-y-6">
               <div className="p-7 rounded-3xl bg-white border border-gray-200/80 shadow-layered hover:shadow-layered-hover hover:-translate-y-1 transition-all duration-300 space-y-6">
                 <h4 className="text-sm font-bold uppercase tracking-wider text-gray-400">Get in Touch</h4>
-                
+
                 <div className="space-y-4">
                   <a href={`mailto:${profile?.email}`} className="flex items-center gap-3.5 group p-2.5 rounded-2xl hover:bg-accent/5 transition-colors">
                     <div className="p-2.5 rounded-xl bg-accent/5 text-accent group-hover:bg-accent group-hover:text-white transition-all shadow-sm">
@@ -518,11 +518,10 @@ export default function PortfolioClient({ data }: PortfolioProps) {
                   <motion.div
                     key={project._id || idx}
                     variants={fadeInUp}
-                    className={`group flex flex-col justify-between p-8 bg-white border rounded-3xl shadow-layered hover:shadow-layered-hover hover:-translate-y-2 transition-all duration-300 relative overflow-hidden ${
-                      isFeatured
-                        ? "md:col-span-2 border-accent/20 ring-1 ring-accent/5"
-                        : "border-gray-250 hover:border-accent-secondary/35"
-                    }`}
+                    className={`group flex flex-col justify-between p-8 bg-white border rounded-3xl shadow-layered hover:shadow-layered-hover hover:-translate-y-2 transition-all duration-300 relative overflow-hidden ${isFeatured
+                      ? "md:col-span-2 border-accent/20 ring-1 ring-accent/5"
+                      : "border-gray-250 hover:border-accent-secondary/35"
+                      }`}
                   >
                     {isFeatured && (
                       <div className="absolute top-0 left-0 w-full h-[3.5px] bg-gradient-to-r from-accent to-accent-secondary" />
@@ -627,7 +626,7 @@ export default function PortfolioClient({ data }: PortfolioProps) {
                     <span className="w-2 h-2 rounded-full bg-accent-secondary"></span>
                     {cat.category}
                   </h4>
-                  
+
                   <div className="flex flex-wrap gap-2 pt-1">
                     {cat.skills.map((skill: string, sIdx: number) => (
                       <span
