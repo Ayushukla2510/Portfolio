@@ -240,10 +240,20 @@ export default function PortfolioClient({ data }: PortfolioProps) {
         )}
       </div>
 
-      {/* Mouse cursor-tracking background blob */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+      {/* Background Matrix Grid & Ambient Glow Orbs */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        {/* Square Matrix Grid Pattern */}
+        <div className="absolute inset-0 bg-grid-matrix opacity-75" />
+
+        {/* Vibrant Ambient Glowing Color Orbs (Cyan, Indigo, Amber, Teal) */}
+        <div className="absolute -top-16 right-[2%] w-[600px] h-[600px] rounded-full bg-cyan-400/20 filter blur-[140px] animate-blob-1" />
+        <div className="absolute top-[12%] -left-20 w-[500px] h-[500px] rounded-full bg-indigo-500/15 filter blur-[130px] animate-blob-2" />
+        <div className="absolute top-[38%] -right-20 w-[550px] h-[550px] rounded-full bg-amber-400/10 filter blur-[140px] animate-blob-1" />
+        <div className="absolute top-[68%] left-[2%] w-[550px] h-[550px] rounded-full bg-emerald-400/15 filter blur-[140px] animate-blob-2" />
+
+        {/* Mouse cursor-tracking background blob */}
         <motion.div
-          className="fixed w-96 h-96 rounded-full filter blur-[120px] opacity-[0.07] pointer-events-none hidden md:block"
+          className="fixed w-96 h-96 rounded-full filter blur-[120px] opacity-[0.07] hidden md:block"
           style={{
             x: springX,
             y: springY,
@@ -498,18 +508,18 @@ export default function PortfolioClient({ data }: PortfolioProps) {
         </div>
       </section>
 
-      {/* 4. Projects Section (Asymmetric Bento Grid) */}
-      <section id="projects" className="py-32 border-t border-[#F0F0EE] bg-[#FDFDFB]">
+      {/* 4. Projects Section (Uniform Landscape Gallery) */}
+      <section id="projects" className="py-32 border-t border-[#F0F0EE]">
         <div className="max-w-6xl mx-auto px-6">
           <motion.div {...fadeInUp} className="space-y-16">
             <div className="space-y-2">
               <h2 className="text-xs font-bold tracking-widest text-accent uppercase">03 / Builds</h2>
-              <h3 className="text-3.5xl md:text-4.5xl font-serif font-bold text-gray-900">Bento Gallery</h3>
+              <h3 className="text-3.5xl md:text-4.5xl font-serif font-bold text-gray-900">Projects Gallery</h3>
             </div>
 
             <motion.div
               variants={staggerContainer}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+              className="grid grid-cols-1 gap-8 max-w-5xl"
             >
               {projects.map((project, idx) => {
                 const isFeatured = project.featured;
@@ -518,8 +528,8 @@ export default function PortfolioClient({ data }: PortfolioProps) {
                   <motion.div
                     key={project._id || idx}
                     variants={fadeInUp}
-                    className={`group flex flex-col justify-between p-8 bg-white border rounded-3xl shadow-layered hover:shadow-layered-hover hover:-translate-y-2 transition-all duration-300 relative overflow-hidden ${isFeatured
-                      ? "md:col-span-2 border-accent/20 ring-1 ring-accent/5"
+                    className={`group flex flex-col justify-between p-8 bg-white border rounded-3xl shadow-layered hover:shadow-layered-hover hover:-translate-y-1.5 transition-all duration-300 relative overflow-hidden ${isFeatured
+                      ? "border-accent/20 ring-1 ring-accent/5"
                       : "border-gray-250 hover:border-accent-secondary/35"
                       }`}
                   >
@@ -599,7 +609,7 @@ export default function PortfolioClient({ data }: PortfolioProps) {
               })}
 
               {projects.length === 0 && (
-                <p className="text-gray-400 italic col-span-3">No projects added yet.</p>
+                <p className="text-gray-400 italic">No projects added yet.</p>
               )}
             </motion.div>
           </motion.div>
@@ -620,7 +630,7 @@ export default function PortfolioClient({ data }: PortfolioProps) {
                 <motion.div
                   key={cat._id || idx}
                   {...fadeInUp}
-                  className="space-y-5 p-7 bg-white border border-gray-250 hover:border-accent/40 rounded-3xl shadow-layered transition-colors duration-300"
+                  className="space-y-5 p-7 bg-white border border-gray-250 hover:border-accent-secondary/35 rounded-3xl shadow-layered hover:shadow-layered-hover hover:-translate-y-1.5 transition-all duration-300 relative overflow-hidden group"
                 >
                   <h4 className="text-xs font-bold text-gray-900 tracking-widest uppercase flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-accent-secondary"></span>
@@ -631,7 +641,7 @@ export default function PortfolioClient({ data }: PortfolioProps) {
                     {cat.skills.map((skill: string, sIdx: number) => (
                       <span
                         key={sIdx}
-                        className="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#FAFAF8] border border-gray-200 text-gray-600 hover:border-accent hover:text-accent hover:bg-accent/5 hover:scale-[1.03] transition-all duration-200 cursor-default"
+                        className="px-3.5 py-2 rounded-xl text-xs font-medium bg-gray-50/80 border border-gray-200/80 text-gray-700 hover:border-accent hover:text-accent hover:bg-accent/5 hover:scale-[1.03] transition-all duration-200 cursor-default"
                       >
                         {skill}
                       </span>
@@ -649,7 +659,7 @@ export default function PortfolioClient({ data }: PortfolioProps) {
       </section>
 
       {/* 6. Achievements Section */}
-      <section id="achievements" className="py-32 border-t border-[#F0F0EE] bg-[#FDFDFB]">
+      <section id="achievements" className="py-32 border-t border-[#F0F0EE]">
         <div className="max-w-6xl mx-auto px-6">
           <motion.div {...fadeInUp} className="space-y-16">
             <div className="space-y-2">
@@ -662,7 +672,7 @@ export default function PortfolioClient({ data }: PortfolioProps) {
                 <motion.div
                   key={ach._id || idx}
                   {...fadeInUp}
-                  className="flex items-start gap-4.5 p-6 rounded-3xl border border-gray-250 hover:border-accent-secondary/20 hover:bg-white transition-all bg-white shadow-layered hover:shadow-layered-hover"
+                  className="flex items-start gap-4.5 p-7 bg-white border border-gray-250 hover:border-accent-secondary/35 rounded-3xl shadow-layered hover:shadow-layered-hover hover:-translate-y-1.5 transition-all duration-300 relative overflow-hidden group"
                 >
                   <div className="p-3 rounded-2xl bg-accent/5 text-accent shrink-0 shadow-sm group-hover:bg-accent group-hover:text-white transition-all">
                     <Award size={18} />
